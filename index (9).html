@@ -1,0 +1,1760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMAN™ — Intergalactic Adoption Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#79b99a;
+  --dark:#203c31;
+  --cream:#faf9f5;
+  --text:#28372f;
+  --muted:#818b83;
+  --line:#e9ebe5;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+nav {
+  height:76px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-family:Nunito;
+  font-size:25px;
+  font-weight:900;
+  color:var(--dark);
+  letter-spacing:-1px;
+}
+
+.logo span {color:var(--green)}
+
+.navlinks {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.navlinks a {
+  text-decoration:none;
+  color:#536057;
+  font-size:13px;
+  font-weight:700;
+}
+
+.navlinks a:hover {color:var(--green)}
+
+.nav-btn,.primary {
+  border:0;
+  background:var(--dark);
+  color:white;
+  padding:13px 20px;
+  border-radius:12px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.primary:hover,.nav-btn:hover {background:#416b50}
+
+.secondary {
+  border:1px solid #b9cbbb;
+  background:transparent;
+  color:#315b43;
+  padding:13px 20px;
+  border-radius:12px;
+  font-weight:800;
+}
+
+.eyebrow {
+  color:#598d70;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero {
+  background:#eaf2e9;
+  padding:65px 8%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+}
+
+h1 {
+  font-family:Nunito;
+  font-size:clamp(38px,5vw,65px);
+  line-height:1.06;
+  letter-spacing:-2px;
+  color:#244432;
+  margin:17px 0;
+}
+
+.hero p {
+  color:#64756a;
+  line-height:1.8;
+  max-width:470px;
+  font-size:15px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.hero-art {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:310px;
+}
+
+.alien-image {
+  width:min(100%,420px);
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:45% 45% 35% 35%;
+  box-shadow:0 20px 50px #294b3022;
+}
+
+.art-label {
+  position:absolute;
+  bottom:8px;
+  left:0;
+  background:white;
+  padding:13px 19px;
+  border-radius:14px;
+  box-shadow:0 5px 20px #0000000c;
+  font-size:12px;
+  font-weight:800;
+}
+
+.stats {
+  display:flex;
+  justify-content:center;
+  gap:70px;
+  padding:25px;
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+
+.stat strong {
+  display:block;
+  font-family:Nunito;
+  font-size:25px;
+  color:var(--dark);
+  text-align:center;
+}
+
+.stat span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.section {
+  max-width:1160px;
+  margin:auto;
+  padding:65px 25px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:27px;
+}
+
+h2 {
+  font-family:Nunito;
+  font-size:32px;
+  margin:7px 0;
+  color:var(--dark);
+}
+
+.sub {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.filters {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.filter {
+  border:1px solid var(--line);
+  background:white;
+  color:#68756b;
+  padding:10px 16px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.filter.active {
+  background:var(--dark);
+  color:white;
+  border-color:var(--dark);
+}
+
+.search {
+  width:100%;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:12px;
+  padding:14px 17px;
+  outline:none;
+  margin-bottom:25px;
+}
+
+.search:focus {border-color:var(--green)}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.pet-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.pet-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #263e2b12;
+}
+
+.pet-photo {
+  height:205px;
+  position:relative;
+  background:#e8eee7;
+  overflow:hidden;
+}
+
+.pet-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.tag {
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:#ffffffeb;
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.card-content {padding:18px}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-top h3 {
+  font-family:Nunito;
+  font-size:21px;
+  margin:0;
+}
+
+.age {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.description {
+  font-size:12px;
+  line-height:1.7;
+  color:#788179;
+  min-height:40px;
+}
+
+.traits {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:13px 0;
+}
+
+.trait {
+  background:#f0f5ef;
+  color:#588067;
+  font-size:10px;
+  padding:6px 9px;
+  border-radius:20px;
+  font-weight:800;
+}
+
+.card-bottom {
+  border-top:1px solid var(--line);
+  padding-top:13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.card-bottom span {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.adopt-btn {
+  border:0;
+  border-radius:9px;
+  padding:10px 14px;
+  background:#e8f2e9;
+  color:#315b43;
+  font-size:11px;
+  font-weight:900;
+}
+
+.adopt-btn:hover {background:#d5e9d8}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px;
+  color:var(--muted);
+}
+
+.care {
+  background:#f0f3ed;
+  padding:55px 8%;
+}
+
+.care-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  max-width:1100px;
+  margin:30px auto 0;
+}
+
+.care-card {
+  background:white;
+  padding:25px;
+  border-radius:16px;
+}
+
+.care-icon {font-size:28px}
+
+.care-card h3 {
+  font-family:Nunito;
+  color:var(--dark);
+}
+
+.care-card p {
+  font-size:12px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.notice {
+  max-width:1100px;
+  margin:40px auto 0;
+  background:#fff5e9;
+  border:1px solid #f4dfc6;
+  border-radius:13px;
+  padding:18px;
+  font-size:12px;
+  color:#916b43;
+  line-height:1.7;
+}
+
+footer {
+  background:#203c31;
+  color:#d5e5d8;
+  padding:40px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+footer p {
+  font-size:11px;
+  color:#a5b9aa;
+}
+
+/* PAGE NAVIGATION */
+
+.page {display:none;min-height:80vh}
+.page.active {display:block;animation:pageIn .3s ease}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* ARTICLE */
+
+.article-hero {
+  background:#eaf2e9;
+  padding:55px 8%;
+}
+
+.article-hero h1 {
+  font-size:clamp(35px,5vw,55px);
+  max-width:750px;
+}
+
+.article-hero p {
+  max-width:680px;
+  color:#687c6b;
+  line-height:1.8;
+}
+
+.article-meta {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  color:#758579;
+  font-size:11px;
+  margin-top:20px;
+}
+
+.article-layout {
+  max-width:1150px;
+  margin:auto;
+  padding:45px 25px;
+  display:grid;
+  grid-template-columns:230px minmax(0,750px);
+  gap:55px;
+  align-items:start;
+}
+
+.article-nav {
+  position:sticky;
+  top:100px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+}
+
+.article-nav h4 {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#829085;
+}
+
+.article-nav a {
+  display:block;
+  text-decoration:none;
+  color:#657269;
+  font-size:12px;
+  padding:9px 0;
+  border-bottom:1px solid #f0f0eb;
+}
+
+.article-nav a:hover {color:#4e966b}
+
+.article-body {min-width:0}
+
+.article-body h2 {
+  font-size:26px;
+  margin-top:43px;
+  scroll-margin-top:100px;
+}
+
+.article-body h3 {
+  font-family:Nunito;
+  color:#365c43;
+  margin-top:25px;
+}
+
+.article-body p,.article-body li {
+  font-size:14px;
+  line-height:1.95;
+  color:#68756b;
+}
+
+.article-body ul {padding-left:22px}
+
+.article-cover {
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:17px;
+  margin:15px 0;
+}
+
+.article-callout {
+  padding:20px;
+  border-radius:13px;
+  margin:23px 0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.callout-green {background:#edf5ed;color:#426c4c}
+.callout-orange {background:#fff3e8;color:#956d45}
+.callout-red {background:#fff0ed;color:#9b594d}
+
+.article-table {
+  width:100%;
+  border-collapse:collapse;
+  margin:20px 0;
+  font-size:12px;
+}
+
+.article-table th {
+  background:#edf3ed;
+  color:#456b4e;
+  text-align:left;
+}
+
+.article-table th,.article-table td {
+  padding:13px;
+  border-bottom:1px solid var(--line);
+}
+
+.article-table td {color:#68756b}
+
+.back-button {
+  border:1px solid #c7d6c9;
+  background:white;
+  color:#365c43;
+  padding:11px 16px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.reading-progress {
+  height:3px;
+  position:fixed;
+  top:76px;
+  left:0;
+  width:0%;
+  background:#78b98d;
+  z-index:30;
+  display:none;
+}
+
+/* RESEARCH PAGE */
+
+.research-hero {
+  background:#eaf2e9;
+  padding:65px 8%;
+}
+
+.research-hero h1 {
+  max-width:800px;
+}
+
+.research-hero p {
+  max-width:650px;
+  line-height:1.8;
+  color:#687c6b;
+}
+
+.research-stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+
+.research-stat {
+  padding:25px 10px;
+  text-align:center;
+  border-right:1px solid var(--line);
+}
+
+.research-stat strong {
+  display:block;
+  font-family:Nunito;
+  font-size:29px;
+  color:var(--dark);
+}
+
+.research-stat span {
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.research-container {
+  max-width:1100px;
+  margin:auto;
+  padding:55px 25px;
+}
+
+.research-intro {
+  max-width:750px;
+  line-height:1.9;
+  color:#6d796f;
+  font-size:14px;
+}
+
+.timeline {
+  margin:45px 0;
+  border-left:2px solid #d9e8d9;
+  padding-left:35px;
+}
+
+.timeline-item {
+  position:relative;
+  margin-bottom:42px;
+}
+
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  left:-43px;
+  top:5px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:#79b99a;
+  border:4px solid #eaf2e9;
+}
+
+.timeline-year {
+  color:#5d9973;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.timeline-item h3 {
+  font-family:Nunito;
+  color:var(--dark);
+  font-size:22px;
+  margin:7px 0;
+}
+
+.timeline-item p {
+  color:#758078;
+  font-size:13px;
+  line-height:1.9;
+  max-width:720px;
+}
+
+.research-card-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+
+.research-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:23px;
+}
+
+.research-card .icon {
+  font-size:27px;
+}
+
+.research-card h3 {
+  font-family:Nunito;
+  color:var(--dark);
+  font-size:18px;
+}
+
+.research-card p {
+  font-size:12px;
+  color:#778279;
+  line-height:1.8;
+}
+
+.research-image {
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:17px;
+  margin:25px 0;
+}
+
+.research-quote {
+  background:#203c31;
+  color:#e5f0e6;
+  border-radius:17px;
+  padding:35px;
+  margin:40px 0;
+  font-family:Nunito;
+  font-size:22px;
+  line-height:1.6;
+}
+
+.research-quote span {
+  display:block;
+  color:#9cc7a9;
+  font-family:'DM Sans';
+  font-size:11px;
+  margin-top:18px;
+  letter-spacing:1px;
+}
+
+.document-stamp {
+  display:inline-block;
+  border:1px solid #8bb99a;
+  color:#538267;
+  padding:8px 12px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  transform:rotate(-2deg);
+  margin:15px 0;
+}
+
+/* MODAL */
+
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background:#14241dc9;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:40;
+  padding:20px;
+}
+
+.modal-bg.show {display:flex}
+
+.modal {
+  background:white;
+  border-radius:20px;
+  width:100%;
+  max-width:460px;
+  padding:25px;
+  max-height:90vh;
+  overflow:auto;
+  position:relative;
+}
+
+.modal img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  border-radius:13px;
+}
+
+.close {
+  position:absolute;
+  right:25px;
+  top:25px;
+  border:0;
+  background:white;
+  border-radius:50%;
+  width:33px;
+  height:33px;
+  font-size:18px;
+}
+
+.modal h2 {font-size:26px}
+
+.modal p {
+  font-size:13px;
+  line-height:1.8;
+  color:#788179;
+}
+
+.modal .primary {
+  width:100%;
+  margin-top:15px;
+}
+
+.form-input {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:8px 0;
+}
+
+@media(max-width:750px) {
+  .navlinks {display:none}
+  .hero {grid-template-columns:1fr;text-align:center}
+  .hero p {margin:auto}
+  .hero-actions {justify-content:center}
+  .hero-art {min-height:240px}
+  .alien-image {max-width:280px}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .care-grid {grid-template-columns:1fr}
+  .stats {gap:25px}
+  .article-layout {grid-template-columns:1fr;gap:25px}
+  .article-nav {position:static}
+  .article-nav div {display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+  .article-cover {height:210px}
+  .research-stats {grid-template-columns:repeat(2,1fr)}
+  .research-card-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:480px) {
+  .grid {grid-template-columns:1fr}
+  .section-heading {align-items:start;flex-direction:column}
+  .stats {gap:15px}
+  .stat strong {font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">HUMAN<span>™</span></div>
+
+  <div class="navlinks">
+    <a href="#home" onclick="goPage('home')">Home</a>
+    <a href="#adoption" onclick="goPage('home','adoption')">Adoption</a>
+    <a href="#care" onclick="goPage('care')">Care guide</a>
+    <a href="#research" onclick="goPage('research')">Our research</a>
+    <a href="#about" onclick="goPage('home','about')">About us</a>
+  </div>
+
+  <button class="nav-btn" onclick="goPage('home','adoption')">
+    Find your human ♡
+  </button>
+</nav>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- HOME PAGE -->
+
+<div id="mainPage">
+
+<header class="hero" id="about">
+  <div>
+    <div class="eyebrow">✦ Earth's official human adoption center</div>
+    <h1>Find your very own human.</h1>
+    <p>
+      Humans are curious, emotional and surprisingly good at opening
+      containers. Give one a loving extraterrestrial home.
+      We've studied them for decades. We know what we're doing.
+      Probably.
+    </p>
+    <div class="hero-actions">
+      <button class="primary" onclick="goPage('home','adoption')">
+        Browse humans →
+      </button>
+      <button class="secondary" onclick="goPage('care')">
+        Learn human care
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <img class="alien-image"
+      src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=800"
+      alt="Zorp's research laboratory">
+    <div class="art-label">👽 Zorp-42 · Chief Humanologist</div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>128</strong><span>Humans studied</span></div>
+  <div class="stat"><strong>42</strong><span>Happy adoptions</span></div>
+  <div class="stat"><strong>100%</strong><span>Earth certified*</span></div>
+</div>
+
+<section class="section" id="adoption">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">✦ Adoption center</div>
+      <h2>Meet your future human.</h2>
+      <div class="sub">Every human deserves a nice extraterrestrial home.</div>
+    </div>
+    <div class="sub">Showing available humans</div>
+  </div>
+
+  <input class="search" id="search"
+    placeholder="⌕ Search humans by name or personality...">
+
+  <div class="filters">
+    <button class="filter active" data-filter="All">All humans</button>
+    <button class="filter" data-filter="Energetic">⚡ Energetic</button>
+    <button class="filter" data-filter="Sleepy">💤 Sleepy</button>
+    <button class="filter" data-filter="Creative">🎨 Creative</button>
+    <button class="filter" data-filter="Intellectual">🧠 Intellectual</button>
+  </div>
+
+  <div class="grid" id="humanGrid"></div>
+</section>
+
+<section class="care">
+  <div style="text-align:center">
+    <div class="eyebrow">✦ Intergalactic knowledge base</div>
+    <h2>How to care for your human.</h2>
+    <div class="sub">A beginner's guide by Zorp-42.</div>
+  </div>
+
+  <div class="care-grid">
+    <div class="care-card">
+      <div class="care-icon">🍕</div>
+      <h3>Nutrition</h3>
+      <p>Humans consume food several times a day. Popular options include pizza, sandwiches, fruit and something called chocolate.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">🛏️</div>
+      <h3>Sleep schedule</h3>
+      <p>Humans require regular sleep. They may become confused and grumpy when deprived of it.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">🎮</div>
+      <h3>Entertainment</h3>
+      <p>Provide books, music, games and social interaction. Some humans spend hours looking at glowing rectangles.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="primary" onclick="goPage('care')">Read the complete care guide →</button>
+  </div>
+
+  <div class="notice">
+    ⚠️ <strong>IMPORTANT NOTICE FROM ZORP:</strong>
+    Humans are sentient beings, not pets or property.
+    This is a fictional extraterrestrial roleplay experience.
+    Their freedom, dignity, consent and personal boundaries must always be respected.
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">✦ Classified archives</div>
+      <h2>Decades of human research.</h2>
+      <div class="sub">A look into the history of our extraterrestrial research program.</div>
+    </div>
+  </div>
+
+  <div class="research-card-grid">
+    <div class="research-card">
+      <div class="icon">🔭</div>
+      <h3>73 years of research</h3>
+      <p>Our researchers have been observing Earth and documenting human civilization for decades.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">📁</div>
+      <h3>1,284 reports</h3>
+      <p>Scientific reports, field notes, photographs and observations stored in our archives.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">🛸</div>
+      <h3>12 Earth expeditions</h3>
+      <p>Multiple expeditions have helped us understand the planet and its inhabitants.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="primary" onclick="goPage('research')">Explore our research history →</button>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo" style="color:white">HUMAN™</div>
+    <p>Making the universe a little more human.</p>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:12px;font-weight:800">EARTH DIVISION · GALAXY 7</div>
+    <p>Founded by Zorp-42 · Year 2841</p>
+  </div>
+</footer>
+
+</div>
+
+<!-- CARE GUIDE PAGE -->
+
+<div class="page" id="carePage">
+  <div class="article-hero">
+    <button class="back-button" onclick="goPage('home')">← Back to HUMAN™</button>
+    <div class="eyebrow" style="margin-top:30px">HUMAN™ KNOWLEDGE BASE / DOCUMENT 001</div>
+    <h1>The Complete Guide to Human Care.</h1>
+    <p>Everything an extraterrestrial needs to know about understanding, feeding, supporting and caring for Earth's most peculiar species.</p>
+    <div class="article-meta">
+      <span>✦ Written by Zorp-42</span>
+      <span>📖 18 min read</span>
+      <span>VERSION 4.2</span>
+      <span>EARTH SPECIES RESEARCH</span>
+    </div>
+  </div>
+
+  <div class="article-layout">
+    <aside class="article-nav">
+      <h4>In this document</h4>
+      <div>
+        <a href="#intro">01. Introduction</a>
+        <a href="#nutrition">02. Nutrition</a>
+        <a href="#hydration">03. Hydration</a>
+        <a href="#sleep">04. Sleep</a>
+        <a href="#environment">05. Environment</a>
+        <a href="#behavior">06. Behavior</a>
+        <a href="#avoid">07. Things to avoid</a>
+        <a href="#health">08. Health & safety</a>
+        <a href="#control">09. Human routines</a>
+        <a href="#emergency">10. Emergency protocols</a>
+        <a href="#conclusion">11. Final notes</a>
+      </div>
+    </aside>
+
+    <article class="article-body">
+      <img class="article-cover" src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=1200" alt="Alien research laboratory">
+
+      <div class="article-callout callout-green">
+        <strong>RESEARCH NOTE — ZORP-42</strong><br>
+        Congratulations! You have acquired the knowledge required to understand Earth's most complicated species. Please read this document before interacting with a human.
+      </div>
+
+      <h2 id="intro">01. Introduction to humans</h2>
+      <p>Humans (Homo sapiens) are intelligent, social mammals native to a planet called Earth. They possess remarkable cognitive abilities, complex emotional systems and an unusual attachment to rectangular electronic devices.</p>
+      <p>Unlike most species encountered in our galaxy, humans require continuous access to food, water, rest, social interaction and a suitable environment.</p>
+      <p>The most important discovery in my research is that humans are individuals. Two humans may have completely different personalities, preferences and needs.</p>
+
+      <div class="article-callout callout-orange">
+        <strong>⚠️ FUNDAMENTAL RULE</strong><br>
+        A human is not an object, collectible or domesticated animal. They are independent people. Any care arrangement must respect their autonomy, consent and freedom.
+      </div>
+
+      <h2 id="nutrition">02. Human nutrition</h2>
+      <p>Humans obtain energy and nutrients from food. Their diet varies according to culture, personal preferences, age and individual needs.</p>
+      <h3>Common Earth foods</h3>
+      <table class="article-table">
+        <tr><th>Food</th><th>Alien observation</th><th>Classification</th></tr>
+        <tr><td>🍕 Pizza</td><td>Extremely popular baked food</td><td>Common favorite</td></tr>
+        <tr><td>🍎 Fruit</td><td>Natural source of nutrients</td><td>Nutritious</td></tr>
+        <tr><td>🍞 Bread</td><td>Made from processed grains</td><td>Common staple</td></tr>
+        <tr><td>🍫 Chocolate</td><td>Popular sweet treat</td><td>Occasional treat</td></tr>
+        <tr><td>🥗 Vegetables</td><td>Contain important nutrients</td><td>Nutritious</td></tr>
+      </table>
+      <h3>Nutrition guidelines</h3>
+      <ul>
+        <li>Provide access to varied and balanced meals.</li>
+        <li>Respect allergies and dietary restrictions.</li>
+        <li>Never force a human to eat something.</li>
+        <li>Keep food stored safely.</li>
+        <li>Remember that humans have different nutritional needs.</li>
+      </ul>
+
+      <div class="article-callout callout-green">
+        <strong>ZORP'S DISCOVERY:</strong><br>
+        Pizza is apparently capable of improving the mood of a significant percentage of the human population. More research is required.
+      </div>
+
+      <h2 id="hydration">03. Hydration systems</h2>
+      <p>Humans require water to survive. Water participates in temperature regulation, digestion and numerous biological processes.</p>
+      <ul>
+        <li>Ensure clean drinking water is always accessible.</li>
+        <li>Keep drinking containers clean.</li>
+        <li>Pay attention to signs of dehydration.</li>
+        <li>Remember that water requirements vary between individuals.</li>
+      </ul>
+
+      <h2 id="sleep">04. Sleep and resting behavior</h2>
+      <p>Humans need regular sleep for physical and mental health. Sleep patterns vary with age, lifestyle and individual biology.</p>
+      <ul>
+        <li>Provide a quiet and comfortable sleeping environment.</li>
+        <li>Respect their preferred sleep schedule.</li>
+        <li>Reduce unnecessary noise and light at night.</li>
+        <li>Allow sufficient time for rest.</li>
+      </ul>
+
+      <h2 id="environment">05. Environmental requirements</h2>
+      <p>Humans evolved in Earth's atmosphere and need an environment suitable for human life. A safe home is essential.</p>
+      <table class="article-table">
+        <tr><th>Requirement</th><th>What to provide</th></tr>
+        <tr><td>Temperature</td><td>Comfortable conditions</td></tr>
+        <tr><td>Air</td><td>Clean, breathable air</td></tr>
+        <tr><td>Lighting</td><td>Natural and indoor lighting</td></tr>
+        <tr><td>Privacy</td><td>Private spaces and boundaries</td></tr>
+        <tr><td>Hygiene</td><td>Clean bathrooms and facilities</td></tr>
+        <tr><td>Safety</td><td>Accessible exits and safe spaces</td></tr>
+      </table>
+
+      <h2 id="behavior">06. Understanding human behavior</h2>
+      <p>Human behavior is influenced by emotions, memories, relationships, surroundings and personal experiences. Understanding these factors is essential.</p>
+      <ul>
+        <li><strong>Laughter:</strong> A common response to amusement.</li>
+        <li><strong>Crying:</strong> An emotional response with many possible causes.</li>
+        <li><strong>Curiosity:</strong> Humans investigate unfamiliar things.</li>
+        <li><strong>Social interaction:</strong> Many humans enjoy communicating.</li>
+        <li><strong>Personal space:</strong> Humans have different boundaries.</li>
+      </ul>
+
+      <div class="article-callout callout-green">
+        <strong>SCIENTIFIC FINDING #42:</strong><br>
+        Humans sometimes say "I'm fine" when they are not feeling fine. The correct response is to listen, offer support and respect their choice about whether to talk.
+      </div>
+
+      <h2 id="avoid">07. Things you should NEVER do</h2>
+      <p>Several mistakes have been observed among inexperienced extraterrestrial researchers. Please avoid repeating them.</p>
+      <div class="article-callout callout-red">
+        <strong>🚫 PROHIBITED PRACTICES</strong>
+        <ul>
+          <li>Never restrict a person's freedom or movement.</li>
+          <li>Never force food, drinks or medical procedures.</li>
+          <li>Never ignore their consent or personal boundaries.</li>
+          <li>Never isolate them from friends and family.</li>
+          <li>Never experiment on them without informed consent.</li>
+          <li>Never expose them to unknown chemicals.</li>
+          <li>Never treat emotional distress as a malfunction.</li>
+        </ul>
+      </div>
+
+      <h2 id="health">08. Health and safety</h2>
+      <p>Humans can experience illness, injury and changes in health. Alien caretakers should never attempt to replace qualified medical professionals.</p>
+      <ul>
+        <li>Maintain a clean living environment.</li>
+        <li>Support regular physical activity appropriate to the person.</li>
+        <li>Respect medical appointments and treatment plans.</li>
+        <li>Support mental well-being and social connections.</li>
+        <li>Keep hazardous substances inaccessible.</li>
+      </ul>
+
+      <h2 id="control">09. Human routines and daily organization</h2>
+      <p>Humans often organize their lives around routines. These routines can include work, education, meals, hobbies, exercise and social activities.</p>
+      <table class="article-table">
+        <tr><th>Activity</th><th>Alien recommendation</th></tr>
+        <tr><td>Education</td><td>Respect study time and learning needs.</td></tr>
+        <tr><td>Work</td><td>Respect professional responsibilities.</td></tr>
+        <tr><td>Free time</td><td>Allow independent activities.</td></tr>
+        <tr><td>Social life</td><td>Support relationships and communication.</td></tr>
+        <tr><td>Rest</td><td>Avoid unnecessary interruptions.</td></tr>
+      </table>
+
+      <div class="article-callout callout-orange">
+        <strong>IMPORTANT DISTINCTION:</strong><br>
+        Organizing a routine is not the same as controlling a person. Humans should always have the freedom to make their own decisions about their daily lives.
+      </div>
+
+      <h2 id="emergency">10. Emergency protocols</h2>
+      <p>If a human experiences a serious medical emergency, contact qualified emergency services immediately. Do not attempt experimental alien medicine.</p>
+      <div class="article-callout callout-red">
+        <strong>EARTH EMERGENCY PROTOCOL</strong><br><br>
+        1. Make sure the surroundings are safe.<br>
+        2. Contact local emergency services.<br>
+        3. Follow instructions from trained professionals.<br>
+        4. Do not give unprescribed medication.<br>
+        5. Stay available to provide assistance.
+      </div>
+
+      <h2 id="conclusion">11. Final observations</h2>
+      <p>After 73 Earth years of research, I have reached an important conclusion: humans are not particularly complicated because of their biology. They are complicated because every individual has their own experiences, preferences and feelings.</p>
+      <p>The best way to understand a human is not to control them. It is to communicate with them.</p>
+
+      <div class="article-callout callout-green">
+        <strong>FINAL MESSAGE FROM ZORP-42</strong><br><br>
+        "I originally came to Earth to study this species. I stayed because I discovered something extraordinary: humans are capable of caring for one another. Perhaps that is their greatest ability."
+        <br><br>— Zorp-42, Chief Humanologist
+      </div>
+
+      <button class="primary" onclick="goPage('home')">← Return to HUMAN™</button>
+    </article>
+  </div>
+
+  <footer>
+    <div><div class="logo" style="color:white">HUMAN™</div><p>Making the universe a little more human.</p></div>
+    <div style="text-align:right"><div style="font-size:12px;font-weight:800">EARTH DIVISION · GALAXY 7</div><p>Founded by Zorp-42 · Year 2841</p></div>
+  </footer>
+</div>
+
+<!-- RESEARCH PAGE -->
+
+<div class="page" id="researchPage">
+
+  <section class="research-hero">
+    <button class="back-button" onclick="goPage('home')">← Back to HUMAN™</button>
+
+    <div class="eyebrow" style="margin-top:35px">
+      HUMAN™ SCIENTIFIC ARCHIVE / ARCHIVE 073
+    </div>
+
+    <h1>73 years studying humanity.</h1>
+
+    <p>
+      Since our first observation of Earth, the HUMAN™ research
+      division has dedicated generations of scientists to understanding
+      the mysterious species known as Homo sapiens.
+    </p>
+
+    <div class="document-stamp">OFFICIAL RESEARCH ARCHIVE · CLASSIFIED LEVEL 2</div>
+  </section>
+
+  <div class="research-stats">
+    <div class="research-stat">
+      <strong>73</strong>
+      <span>Years of research</span>
+    </div>
+    <div class="research-stat">
+      <strong>1,284</strong>
+      <span>Research reports</span>
+    </div>
+    <div class="research-stat">
+      <strong>12</strong>
+      <span>Earth expeditions</span>
+    </div>
+    <div class="research-stat">
+      <strong>42</strong>
+      <span>Lead researchers</span>
+    </div>
+  </div>
+
+  <main class="research-container">
+
+    <div class="eyebrow">✦ The story behind our research</div>
+    <h2>From a distant observation to a complete scientific archive.</h2>
+
+    <p class="research-intro">
+      What began as a small astronomical observation project eventually
+      became one of the largest xenobiological research programs in
+      Galaxy 7. Our scientists have documented human culture,
+      communication, technology, biology and everyday behavior.
+      This archive preserves the major milestones of that journey.
+    </p>
+
+    <img class="research-image"
+      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200"
+      alt="Planet Earth seen from space">
+
+    <div class="eyebrow">✦ Research timeline</div>
+    <h2>73 years of discoveries.</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2768 · PROJECT BEGINNING</div>
+        <h3>The first observation of Earth</h3>
+        <p>
+          Our astronomical department detected an unusual blue planet
+          with a remarkably active atmosphere. Initial observations
+          revealed artificial lights, large settlements and a
+          surprisingly complex ecosystem.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2771 · FIRST CONTACT WITH HUMAN CULTURE</div>
+        <h3>Understanding human communication</h3>
+        <p>
+          Researchers began studying human languages, writing systems,
+          music and social interactions. We quickly discovered that
+          humans communicate using thousands of languages and many
+          non-verbal expressions.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2776 · FOOD RESEARCH</div>
+        <h3>The mysterious world of human food</h3>
+        <p>
+          A dedicated research team began documenting Earth cuisine.
+          The discovery of pizza generated an unprecedented level of
+          interest within the department. The chocolate research
+          division was established shortly afterwards.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2782 · TECHNOLOGY DIVISION</div>
+        <h3>The age of glowing rectangles</h3>
+        <p>
+          Researchers documented computers, phones, televisions and
+          the internet. We discovered that humans use these devices
+          for communication, entertainment, education and work.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2790 · SOCIAL RESEARCH</div>
+        <h3>Friendship, family and relationships</h3>
+        <p>
+          Our researchers began documenting the importance of
+          social connections. We learned that human well-being is
+          closely connected to meaningful relationships and community.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2801 · ZORP-42 JOINS THE PROJECT</div>
+        <h3>A new chief humanologist</h3>
+        <p>
+          Researcher Zorp-42 joined the Earth Division and began
+          organizing decades of scattered observations into a
+          unified scientific archive.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2814 · HUMAN BEHAVIOR STUDIES</div>
+        <h3>Understanding the human mind</h3>
+        <p>
+          The department expanded its research into memory,
+          emotions, creativity, curiosity and decision-making.
+          The team concluded that humans cannot be understood
+          through biology alone.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2826 · HUMAN CARE INITIATIVE</div>
+        <h3>The Human Care Program</h3>
+        <p>
+          HUMAN™ introduced a comprehensive educational program
+          focused on human well-being, safety, autonomy and
+          respectful interspecies interaction.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">YEAR 2841 · PRESENT DAY</div>
+        <h3>The archive becomes public</h3>
+        <p>
+          After 73 years of research, HUMAN™ makes its educational
+          archive available to the wider galaxy. The goal is to
+          encourage understanding, respect and responsible
+          interaction with humanity.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="research-quote">
+      "We came to Earth to study a species. We discovered an entire universe of stories."
+      <span>— ZORP-42 · CHIEF HUMANOLOGIST · YEAR 2841</span>
+    </div>
+
+    <div class="eyebrow">✦ What we have studied</div>
+    <h2>Our research divisions.</h2>
+
+    <div class="research-card-grid">
+
+      <div class="research-card">
+        <div class="icon">🧬</div>
+        <h3>Human biology</h3>
+        <p>
+          Studies of human anatomy, biological systems, sleep,
+          nutrition and the incredible ability to adapt.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <div class="icon">🧠</div>
+        <h3>Psychology</h3>
+        <p>
+          Research into emotions, memory, imagination,
+          learning and human decision-making.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <div class="icon">🌎</div>
+        <h3>Earth civilization</h3>
+        <p>
+          Documentation of geography, history, languages,
+          cultures and the many societies of Earth.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <div class="icon">🍕</div>
+        <h3>Food science</h3>
+        <p>
+          An extensive archive of Earth ingredients,
+          cooking techniques and culinary traditions.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <div class="icon">💻</div>
+        <h3>Technology</h3>
+        <p>
+          Research into computers, networks, artificial
+          intelligence and digital communication.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <div class="icon">🎭</div>
+        <h3>Human culture</h3>
+        <p>
+          Studies of art, music, entertainment, humor,
+          traditions and creative expression.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="eyebrow" style="margin-top:55px">✦ The chief researcher</div>
+    <h2>A message from Zorp-42.</h2>
+
+    <div class="research-card" style="display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin-top:25px">
+      <img
+        src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=500"
+        alt="Zorp-42 research portrait"
+        style="width:150px;height:150px;object-fit:cover;border-radius:15px"
+      >
+
+      <div style="flex:1;min-width:220px">
+        <div class="eyebrow">CHIEF HUMANOLOGIST</div>
+        <h2 style="margin:5px 0">Zorp-42</h2>
+        <p style="font-size:13px;line-height:1.8;color:#788179">
+          "For 73 years, we have tried to understand humanity.
+          Every report teaches us something new. But the most
+          important lesson was simple: knowledge means very little
+          without respect."
+        </p>
+      </div>
+    </div>
+
+    <div class="article-callout callout-orange" style="margin-top:35px">
+      <strong>ARCHIVE DISCLAIMER</strong><br>
+      HUMAN™ and its research history are fictional elements of
+      an extraterrestrial worldbuilding project. The dates,
+      reports, discoveries and researchers are part of the story.
+    </div>
+
+    <button class="primary" onclick="goPage('home')">← Return to HUMAN™</button>
+
+  </main>
+
+  <footer>
+    <div><div class="logo" style="color:white">HUMAN™</div><p>Making the universe a little more human.</p></div>
+    <div style="text-align:right"><div style="font-size:12px;font-weight:800">EARTH DIVISION · GALAXY 7</div><p>Founded by Zorp-42 · Year 2841</p></div>
+  </footer>
+
+</div>
+
+<!-- ADOPTION MODAL -->
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+
+/* HUMAN DATABASE */
+
+const humans = [
+  {
+    id:1,
+    name:"Alex",
+    age:19,
+    type:"Energetic",
+    photo:"https://randomuser.me/api/portraits/men/32.jpg",
+    traits:["Video games","Music","Social"],
+    description:"An energetic human who enjoys technology, games and exploring new things.",
+    food:"Pizza, burgers and chocolate",
+    sleep:"Late sleeper",
+    note:"May talk about games for hours."
+  },
+  {
+    id:2,
+    name:"Sophie",
+    age:22,
+    type:"Creative",
+    photo:"https://randomuser.me/api/portraits/women/44.jpg",
+    traits:["Art","Drawing","Music"],
+    description:"A creative human with a very active imagination and a love for artistic activities.",
+    food:"Pasta, strawberries and cake",
+    sleep:"Regular sleeper",
+    note:"Frequently creates things without knowing why."
+  },
+  {
+    id:3,
+    name:"Oliver",
+    age:25,
+    type:"Sleepy",
+    photo:"https://randomuser.me/api/portraits/men/75.jpg",
+    traits:["Books","Sleep","Quiet"],
+    description:"A calm human who appreciates peaceful environments and comfortable spaces.",
+    food:"Pancakes and coffee",
+    sleep:"Professional sleeper",
+    note:"Do not schedule activities too early."
+  },
+  {
+    id:4,
+    name:"Mia",
+    age:21,
+    type:"Intellectual",
+    photo:"https://randomuser.me/api/portraits/women/68.jpg",
+    traits:["Science","Reading","Curious"],
+    description:"An extremely curious human who asks many questions about the universe.",
+    food:"Sandwiches and fruit",
+    sleep:"Night owl",
+    note:"May question your entire civilization."
+  },
+  {
+    id:5,
+    name:"Noah",
+    age:23,
+    type:"Energetic",
+    photo:"https://randomuser.me/api/portraits/men/46.jpg",
+    traits:["Sports","Adventure","Social"],
+    description:"An adventurous human who loves discovering new places and meeting people.",
+    food:"Burgers and fries",
+    sleep:"Early sleeper",
+    note:"Requires regular outdoor activities."
+  },
+  {
+    id:6,
+    name:"Lily",
+    age:20,
+    type:"Creative",
+    photo:"https://randomuser.me/api/portraits/women/26.jpg",
+    traits:["Photography","Nature","Art"],
+    description:"A gentle and imaginative human who enjoys nature and capturing memories.",
+    food:"Pasta and ice cream",
+    sleep:"Regular sleeper",
+    note:"Likes collecting pictures of small animals."
+  }
+];
+
+let activeFilter = "All";
+const grid = document.getElementById("humanGrid");
+
+/* RENDER HUMANS */
+
+function renderHumans() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = humans.filter(h => {
+    const matchesType = activeFilter === "All" || h.type === activeFilter;
+    const matchesSearch = (
+      h.name + " " +
+      h.traits.join(" ") + " " +
+      h.description
+    ).toLowerCase().includes(query);
+
+    return matchesType && matchesSearch;
+  });
+
+  grid.innerHTML = "";
+
+  if(!filtered.length) {
+    grid.innerHTML = `<div class="empty">👽 No humans found. Try another search!</div>`;
+    return;
+  }
+
+  filtered.forEach(h => {
+    const card = document.createElement("article");
+    card.className = "pet-card";
+
+    card.innerHTML = `
+      <div class="pet-photo">
+        <img src="${h.photo}" alt="${h.name}" loading="lazy">
+        <span class="tag">✦ AVAILABLE</span>
+      </div>
+      <div class="card-content">
+        <div class="card-top">
+          <h3>${h.name}</h3>
+          <span class="age">${h.age} Earth years</span>
+        </div>
+        <p class="description">${h.description}</p>
+        <div class="traits">
+          ${h.traits.map(t => `<span class="trait">${t}</span>`).join("")}
+        </div>
+        <div class="card-bottom">
+          <span>${h.type} human</span>
+          <button class="adopt-btn" onclick="showHuman(${h.id})">Meet human →</button>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById("search").addEventListener("input",renderHumans);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderHumans();
+  });
+});
+
+/* HUMAN PROFILE */
+
+function showHuman(id) {
+  const h = humans.find(x => x.id === id);
+
+  document.getElementById("modalContent").innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <img src="${h.photo}" alt="${h.name}">
+    <div class="eyebrow" style="margin-top:18px">✦ HUMAN PROFILE #${h.id}</div>
+    <h2>${h.name}</h2>
+    <p>${h.description}</p>
+    <p><strong>Personality:</strong> ${h.traits.join(", ")}</p>
+    <p><strong>Favorite food:</strong> ${h.food}</p>
+    <p><strong>Sleep pattern:</strong> ${h.sleep}</p>
+    <p><strong>Scientific observation:</strong> ${h.note}</p>
+    <button class="primary" onclick="startAdoption('${h.name}')">♡ Start adoption application</button>
+  `;
+
+  document.getElementById("modalBg").classList.add("show");
+}
+
+/* ADOPTION APPLICATION */
+
+function startAdoption(name) {
+  document.getElementById("modalContent").innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <div style="font-size:40px;text-align:center">👽</div>
+    <div class="eyebrow" style="text-align:center">✦ ADOPTION APPLICATION</div>
+    <h2 style="text-align:center">Interested in ${name}?</h2>
+    <p>Tell our intergalactic team a little about your alien household!</p>
+    <input class="form-input" id="alienName" placeholder="Your alien name">
+    <input class="form-input" id="planetName" placeholder="Your home planet">
+    <button class="primary" onclick="submitAdoption('${name}')">Submit application →</button>
+  `;
+}
+
+function submitAdoption(name) {
+  const alien = document.getElementById("alienName").value.trim();
+  const planet = document.getElementById("planetName").value.trim();
+
+  if(!alien || !planet) {
+    alert("Please complete both fields!");
+    return;
+  }
+
+  document.getElementById("modalContent").innerHTML = `
+    <div style="font-size:55px;text-align:center">🛸</div>
+    <h2 style="text-align:center">Application received!</h2>
+    <p style="text-align:center">
+      Thank you, ${alien} from ${planet}!
+      Your fictional adoption application for ${name}
+      has been recorded for this session.
+    </p>
+    <p style="text-align:center;color:#598d70;font-weight:800">Zorp-42 has been notified. 👽</p>
+    <button class="primary" onclick="closeModal()">Back to adoption center</button>
+  `;
+}
+
+function closeModal() {
+  document.getElementById("modalBg").classList.remove("show");
+}
+
+document.getElementById("modalBg").addEventListener("click",e => {
+  if(e.target.id === "modalBg") closeModal();
+});
+
+/* MULTI-PAGE NAVIGATION */
+
+function goPage(page,section) {
+  const home = document.getElementById("mainPage");
+  const care = document.getElementById("carePage");
+  const research = document.getElementById("researchPage");
+  const progress = document.getElementById("readingProgress");
+
+  home.style.display = page === "home" ? "block" : "none";
+
+  care.classList.toggle("active",page === "care");
+  research.classList.toggle("active",page === "research");
+
+  progress.style.display = page === "care" ? "block" : "none";
+  progress.style.width = "0%";
+
+  const hash = page === "home"
+    ? (section ? "#" + section : "#home")
+    : "#" + page;
+
+  history.pushState({page,section},"",hash);
+
+  window.scrollTo(0,0);
+
+  if(page === "home" && section) {
+    setTimeout(() => {
+      const target = document.getElementById(section);
+      if(target) target.scrollIntoView({behavior:"smooth"});
+    },100);
+  }
+}
+
+/* BACK/FORWARD NAVIGATION */
+
+function syncPage() {
+  const hash = location.hash.replace("#","");
+
+  const page = hash === "care"
+    ? "care"
+    : hash === "research"
+      ? "research"
+      : "home";
+
+  document.getElementById("mainPage").style.display =
+    page === "home" ? "block" : "none";
+
+  document.getElementById("carePage").classList.toggle("active",page === "care");
+  document.getElementById("researchPage").classList.toggle("active",page === "research");
+
+  document.getElementById("readingProgress").style.display =
+    page === "care" ? "block" : "none";
+}
+
+window.addEventListener("popstate",syncPage);
+window.addEventListener("hashchange",syncPage);
+
+/* READING PROGRESS */
+
+window.addEventListener("scroll",() => {
+  if(!document.getElementById("carePage").classList.contains("active")) return;
+
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = height > 0 ? (window.scrollY / height) * 100 : 0;
+
+  document.getElementById("readingProgress").style.width = progress + "%";
+});
+
+/* INITIALIZE */
+
+renderHumans();
+syncPage();
+
+</script>
+
+</body>
+</html>
